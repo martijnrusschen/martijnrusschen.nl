@@ -12,7 +12,8 @@ order: 1
   - Apps for iPhone, Apple Watch, Android, Mac and the web, rated 4.8 in the App Store and Google Play.
   - Coach+, a chat assistant that can move or rewrite your sessions, and an MCP server so you can talk to your training from Claude, ChatGPT or Cursor.
 - 2014-Present: [HackerOne](https://hackerone.com/)
-  - 2025-Present: Principal Product Manager
+  - 2026-Present: Director of Product Management
+  - 2025-2026: Principal Product Manager
   - 2022-2025: Lead Product Manager
   - 2020-2022: Senior Product Manager
   - 2016-2020: Product Manager
