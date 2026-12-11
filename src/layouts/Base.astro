@@ -24,6 +24,7 @@ const path = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2340d4" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -44,23 +45,24 @@ const path = Astro.url.pathname;
       })();
     </script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">{site.name}</a>
+  <body class={path === '/' ? 'is-home' : undefined}>
+    <header class="slab">
+      <div class="page slab-bar">
+        <a class="wordmark" href="/">{site.name}</a>
         <nav class="site-nav" aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
         </nav>
       </div>
+      <slot name="slab" />
     </header>
-    <main class="wrap">
+    <main class="page">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap">
+      <div class="page">
         <span>© {new Date().getFullYear()} {site.name}</span>
         <span class="links">
           <a href="/rss.xml">RSS</a>
@@ -71,11 +73,17 @@ const path = Astro.url.pathname;
       </div>
     </footer>
     <script is:inline>
-      document.querySelector('.theme-toggle').addEventListener('click', () => {
-        const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = t;
-        try { localStorage.setItem('theme', t); } catch {}
-      });
+      (() => {
+        const btn = document.querySelector('.theme-toggle');
+        const label = () => { btn.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+        label();
+        btn.addEventListener('click', () => {
+          const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t;
+          try { localStorage.setItem('theme', t); } catch {}
+          label();
+        });
+      })();
     </script>
   </body>
 </html>

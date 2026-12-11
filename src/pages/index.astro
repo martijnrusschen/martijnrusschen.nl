@@ -6,27 +6,32 @@ const posts = await getPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 ---
 <Base>
-  <section class="intro">
-    <h1>Hi, I'm Martijn.</h1>
-    <p>
-      Product leader at <a href="https://hackerone.com/">HackerOne</a>,
-      and founder of <a href="https://intervalcoach.app/">IntervalCoach</a>.
-      Here I write about product, the web, and the home I keep automating with Home Assistant.
-    </p>
+  <section class="page hero" slot="slab">
+    <h1><span>Martijn</span><span>Russchen</span></h1>
+    <div class="hero-body">
+      <p>
+        I build products for a living and automate my house for fun.
+        Here I write about both, and about the web in between.
+      </p>
+      <dl class="roles">
+        <div><dt>HackerOne</dt><dd>Director of Product Management</dd></div>
+        <div><dt>IntervalCoach</dt><dd><a href="https://intervalcoach.app/">Founder</a></dd></div>
+        <div><dt>At home</dt><dd>Home Assistant, solar and a NIBE heat pump</dd></div>
+      </dl>
+    </div>
   </section>
 
   {years.map((y) => (
-    <section>
-      <h2 class="year">{y}</h2>
+    <section class="index-year">
+      <h2>{y}</h2>
       <ul class="post-list">
         {posts.filter((p) => p.data.date.getFullYear() === y).map((p) => (
           <li lang={p.data.lang}>
             <a class="title" href={`/${p.id}/`}>{p.data.title}</a>
             {p.data.description && <p>{p.data.description}</p>}
             <div class="meta">
-              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, p.data.lang)}</time>
-              {p.data.categories.map((c) => <span class="chip">{categoryName(c)}</span>)}
-              {p.data.draft && <span class="chip draft">Draft</span>}
+              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, p.data.lang)}</time>{p.data.categories.filter((c) => c !== 'uncategorized').length > 0 && <>, {p.data.categories.filter((c) => c !== 'uncategorized').map(categoryName).join(', ')}</>}
+              {p.data.draft && <> <span class="draft">Draft</span></>}
             </div>
           </li>
         ))}
